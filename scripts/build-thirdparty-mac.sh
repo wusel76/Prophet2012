@@ -92,6 +92,7 @@ cmake_build()
    local name="$1"; shift
    rm -rf "$BUILD/$name"
    cmake -S "$SRC/$name" -B "$BUILD/$name" \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX="$PREFIX" \
       -DCMAKE_OSX_ARCHITECTURES="$ARCHS" \
